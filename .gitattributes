@@ -1,0 +1,7 @@
+# Keep vendored skills byte-stable across platforms (scripts are executed, not just read).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webm binary
+*.woff binary
+*.woff2 binary
