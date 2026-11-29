@@ -5,6 +5,10 @@ graphify-out/
 # Dependencies
 node_modules/
 
+# Python bytecode from skill scripts
+__pycache__/
+*.pyc
+
 # Local env
 .env
 .env.*
