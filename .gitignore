@@ -1,5 +1,6 @@
 # Agent / skill scratch output
 .archify/
+graphify-out/
 
 # Dependencies
 node_modules/

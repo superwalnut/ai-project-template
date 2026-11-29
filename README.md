@@ -11,7 +11,7 @@ skills below are already discoverable. `AGENTS.md` tells the agent when to use t
 | Path | Purpose |
 |---|---|
 | `AGENTS.md` | Workspace rules read by Cline and other agents. Contains the skill-routing table and the default working loop. |
-| `.agents/skills/<name>/SKILL.md` | Six vendored skills, unmodified, in the shared `.agents/skills` location. |
+| `.agents/skills/<name>/SKILL.md` | Ten vendored skills, unmodified, in the shared `.agents/skills` location. |
 | `.gitignore` | Keeps `.archify/` diagram output and `node_modules/` out of the repo. |
 | `.gitattributes` | LF normalization so vendored skill scripts stay byte-stable. |
 
@@ -20,14 +20,18 @@ skills below are already discoverable. `AGENTS.md` tells the agent when to use t
 | Skill | What it does | When the agent loads it |
 |---|---|---|
 | [`ponytail`](.agents/skills/ponytail/SKILL.md) | Lazy-senior-dev mode: the smallest change that fully solves the task, with levels `lite`/`full`/`ultra`. | Default for any coding task. |
+| [`code-simplifier`](.agents/skills/code-simplifier/SKILL.md) | Simplifies recently changed code for clarity and consistency without changing behaviour. Based on Anthropic's code-simplifier agent. | After implementing, before review. |
 | [`grilling`](.agents/skills/grilling/SKILL.md) | Relentless rounds of questions that stress-test a plan as a design tree. | Planning, design decisions, ambiguous requests. |
-| [`grill-me`](.agents/skills/grill-me/SKILL.md) | Entry point for the interview. Delegates to `grilling`. | "grill me", "stress-test this plan". |
 | [`grill-with-docs`](.agents/skills/grill-with-docs/SKILL.md) | The interview plus ADRs and a glossary as decisions land. Delegates to `grilling` + `domain-modeling`. | Design work that must be documented. |
 | [`domain-modeling`](.agents/skills/domain-modeling/SKILL.md) | Sharpens terminology, writes `GLOSSARY.md` and `docs/adr/NNNN-*.md`. | Naming, glossary, architecture decisions. |
+| [`skill-creator`](.agents/skills/skill-creator/SKILL.md) | Anthropic's skill authoring toolkit: guidance, init/package/validate scripts, eval harness. | Creating or editing a skill. |
 | [`archify`](.agents/skills/archify/SKILL.md) | Standalone HTML diagrams — architecture, workflow, sequence, dataflow, lifecycle, ERD, class, tree, timeline, waterfall — plus one-page explainers. | Any request to draw, visualize, or explain a system. |
+| [`graphify`](.agents/skills/graphify/SKILL.md) | Turns a repo or corpus into a persistent knowledge graph — god nodes, communities, query/path/explain — with HTML, GraphRAG JSON and a report. | Codebase, architecture or "how does this relate" questions; anything under `graphify-out/`. |
+| [`ui-ux-pro-max`](.agents/skills/ui-ux-pro-max/SKILL.md) | UI/UX design intelligence over local searchable data: 79 styles, 192 palettes, 74 font pairings, 119 UX rules, 22 stacks. | Designing, building, reviewing or fixing any interface. |
+| [`web-design-guidelines`](.agents/skills/web-design-guidelines/SKILL.md) | Reviews UI code against the pinned Vercel Web Interface Guidelines snapshot, reporting `file:line` findings. | UI review, accessibility or UX audit. |
 
-`grill-me` and `grill-with-docs` are thin entry points: they work only if `grilling` and
-`domain-modeling` are present, which is why all six are vendored together.
+`grill-with-docs` is a thin entry point: it works only if `grilling` and `domain-modeling` are
+present, which is why all three are vendored together.
 
 ## How discovery works
 
@@ -60,7 +64,7 @@ directory name, and `description` should say *when* to use it (max 1024 characte
 the routing table in `AGENTS.md` so the agent actually reaches for it.
 
 **Remove:** delete the directory and its `AGENTS.md` row. If you remove `grilling` or
-`domain-modeling`, also remove `grill-me` and `grill-with-docs`.
+`domain-modeling`, also remove `grill-with-docs`.
 
 ## Updating vendored skills
 
@@ -73,7 +77,13 @@ $base = "https://raw.githubusercontent.com/mattpocock/skills/$sha"
 Invoke-WebRequest "$base/skills/productivity/grilling/SKILL.md" -OutFile .agents/skills/grilling/SKILL.md
 ```
 
-`archify` ships its own CLI, so it can also be refreshed with `npx skills add tt-a1i/archify`.
+Two skills have their own installers, which are the safer way to refresh them:
+
+* `archify` — `npx skills add tt-a1i/archify`
+* `ui-ux-pro-max` — `npm i -g ui-ux-pro-max-cli` then `uipro init -a universal` (installs the whole
+  seven-skill family: `ui-ux-pro-max`, `design`, `design-system`, `brand`, `banner-design`,
+  `ui-styling`, `slides`; this template keeps only `ui-ux-pro-max`, which is self-contained)
+
 After updating, record the new ref in the provenance table below.
 
 ## Provenance and licenses
@@ -83,11 +93,18 @@ Vendored files are byte-for-byte copies of upstream; this template adds no modif
 | Skill | Upstream | Ref | License |
 |---|---|---|---|
 | `ponytail` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `ebd8654` | MIT |
-| `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `bbadaa6` | MIT |
+| `grilling`, `grill-with-docs`, `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `bbadaa6` | MIT |
 | `archify` | [tt-a1i/archify](https://github.com/tt-a1i/archify) | v3.2 | MIT (see [LICENSE](.agents/skills/archify/LICENSE)) |
+| `graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | `5d962d2` (`v8`) | Apache-2.0 |
+| `ui-ux-pro-max` | [`ui-ux-pro-max-cli`](https://www.npmjs.com/package/ui-ux-pro-max-cli) | 2.15.0 | MIT |
+| `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `5a37a63` | not declared upstream |
+| `code-simplifier` | [getsentry/skills](https://github.com/getsentry/skills) | `a582c51` | Apache-2.0 (based on [Anthropic's agent](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/agents/code-simplifier.md)) |
+| `skill-creator` | [anthropics/skills](https://github.com/anthropics/skills) | `e4bb5d9` | Apache-2.0 (see [LICENSE.txt](.agents/skills/skill-creator/LICENSE.txt)) |
 
-`archify` is ~17 MB because it bundles renderers, schemas and pre-rendered example diagrams; it is
-the only skill that needs Node.js 18+. Everything else is Markdown.
+Size and runtime: `archify` is ~17 MB (renderers, schemas, pre-rendered examples) and needs Node.js
+18+. `ui-ux-pro-max` is ~3.4 MB of searchable CSV data plus Python scripts. `skill-creator` ships
+Python scripts and an eval viewer. `graphify` bootstraps its own CLI with `uv tool install
+graphifyy`. The remainder is Markdown.
 
 ## Known limitations
 
@@ -96,7 +113,12 @@ the only skill that needs Node.js 18+. Everything else is Markdown.
   with Node 22.12 using the pristine upstream copy, so it is not caused by this template — the
   skill's atomic-output guard could not verify file identity there. Try running the command under
   WSL, or install a newer `archify` release.
-* `grill-me`, `grill-with-docs`, `grilling` and `domain-modeling` set
-  `disable-model-invocation: true` upstream. Cline 4.1.28 does not read that key, so those skills
-  can also trigger from a matching description; `AGENTS.md` keeps the routing intentional.
+* `grill-with-docs`, `grilling` and `domain-modeling` set `disable-model-invocation: true` upstream.
+  Cline 4.1.28 does not read that key, so those skills can also trigger from a matching description;
+  `AGENTS.md` keeps the routing intentional.
+* `skill-creator`'s `scripts/quick_validate.py` opens files with the platform default encoding. On
+  Windows set `PYTHONUTF8=1` first, otherwise UTF-8 skills fail with `UnicodeDecodeError`. It is also
+  stricter than Cline's loader: `ponytail` (`argument-hint`) and `grill-with-docs`
+  (`disable-model-invocation`) are reported as unknown frontmatter keys, yet load normally because
+  Cline only requires `name` and `description`.
 
