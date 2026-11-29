@@ -5,7 +5,7 @@ repository. Read this before starting a task.
 
 ## Skills are installed — use them
 
-Ten skills ship in this repo at `.agents/skills/`. Cline discovers that directory automatically at
+Fifteen skills ship in this repo at `.agents/skills/`. Cline discovers that directory automatically at
 session start, so their names and descriptions are visible with nothing to install. If you are an
 agent that reads a different directory (for example `.claude/skills`), look for these skills there
 or tell the user they need copying.
@@ -26,6 +26,25 @@ the task "looks small".
 | `graphify` | A question about the codebase, its architecture or file relationships — treat it as a knowledge-graph query first, especially when `graphify-out/` exists. |
 | `ui-ux-pro-max` | Designing, building, reviewing or fixing interfaces: pages, components, design systems, accessibility, layout, typography, colour, charts, stack-specific UI. |
 | `web-design-guidelines` | A UI review or accessibility/UX audit is requested — checks files against the Web Interface Guidelines. |
+| `vercel-react-best-practices` | Writing, reviewing or refactoring React/Next.js code: components, pages, data fetching, bundles, performance. |
+| `vercel-composition-patterns` | Component APIs: boolean-prop proliferation, flexible component libraries, context/state composition, React 19 `ref` handling. |
+| `supabase-postgres-best-practices` | Any SQL, schema, index, RLS, connection or query work on Supabase/Postgres. |
+| `next-dev-loop` | After editing app code: confirm the change actually behaves correctly in a running `next dev`, not just that it compiles. |
+| `vercel-optimize` | A deployed Vercel project is slow or expensive: cost and performance recommendations from real metrics. |
+
+### Next.js + Supabase + Vercel stack
+
+The five stack skills are ordered, not interchangeable:
+
+1. **Build** — `vercel-react-best-practices` on every component, route handler and data fetch;
+   `vercel-composition-patterns` when the component API needs designing or refactoring;
+   `supabase-postgres-best-practices` for schema, indexes, RLS and queries.
+2. **Verify** — `next-dev-loop` against a running `next dev` (Next.js 16.3+ with Turbopack).
+3. **Optimize** — `vercel-optimize` on a linked deployment (Vercel CLI v53+) when cost or latency is
+   the question.
+
+Stack prerequisites: Node.js for all of them, Vercel CLI v53+ for `vercel-optimize`, and a running
+dev server for `next-dev-loop`.
 
 ### How to load a skill
 
@@ -48,7 +67,8 @@ tool under a different name per agent.
    already in this repo. No unrequested abstractions, options or dependencies.
 4. **Simplify** — run `code-simplifier` over the code you touched: same behaviour, less to read.
 5. **Check** — run the build/tests/linters that exist here. Ponytail's rule still applies: new
-   non-trivial logic gets one small test or self-check.
+   non-trivial logic gets one small test or self-check. In Next.js apps, confirm runtime behaviour
+   with `next-dev-loop` — a green build is not proof the change works.
 6. **Explain** — call `archify` when a diagram or shareable page genuinely helps. Skip it for
    prose-sized answers. For UI work, pass the result through `web-design-guidelines`.
 
