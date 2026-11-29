@@ -5,9 +5,10 @@ repository. Read this before starting a task.
 
 ## Skills are installed — use them
 
-Six skills ship in this repo at `.agents/skills/`. Agents that support the skill standard
-(Cline, Codex, Cursor, Claude Code via `.claude/skills`) discover them automatically; nothing
-to install. Their names and descriptions are visible at the start of every session.
+Six skills ship in this repo at `.agents/skills/`. Cline discovers that directory automatically at
+session start, so their names and descriptions are visible with nothing to install. If you are an
+agent that reads a different directory (for example `.claude/skills`), look for these skills there
+or tell the user they need copying.
 
 **Rule: before you start a task, check the skill catalog. If a skill's description matches the
 task, load that skill and follow it.** Do not paraphrase a skill from memory or skip it because

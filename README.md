@@ -38,9 +38,10 @@ Cline scans these directories at session start and exposes each skill's name and
 | Project | `.clinerules/skills/`, `.cline/skills/`, `.claude/skills/`, `.agents/skills/` |
 | Global | `~/.cline/skills/`, `~/.agents/skills/` |
 
-`.agents/skills/` is used here because it is the cross-agent convention: Cline, Codex, Cursor and
-Claude Code all read it. Copying the skills into `.cline/skills/` or `.claude/skills/` as well
-would duplicate ~17 MB for no gain.
+`.agents/skills/` is used here because it is the cross-agent convention used by skill installers,
+and Cline reads it (verified in 4.1.28). Copying the skills into `.cline/skills/` or
+`.claude/skills/` as well would duplicate ~17 MB for no gain — do it only if you switch to an agent
+that reads those directories exclusively.
 
 Skills load in three stages — metadata always, `SKILL.md` when triggered, bundled resources only
 when referenced — so a dormant skill costs roughly 100 tokens.
