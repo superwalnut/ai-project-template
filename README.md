@@ -11,7 +11,7 @@ skills below are already discoverable. `AGENTS.md` tells the agent when to use t
 | Path | Purpose |
 |---|---|
 | `AGENTS.md` | Workspace rules read by Cline and other agents. Contains the skill-routing table and the default working loop. |
-| `.agents/skills/<name>/SKILL.md` | Fifteen vendored skills, unmodified, in the shared `.agents/skills` location. |
+| `.agents/skills/<name>/SKILL.md` | Sixteen skills in the shared `.agents/skills` location: fifteen vendored copies, unmodified, plus `nextjs-code-review`, authored here. |
 | `.gitignore` | Keeps `.archify/` diagram output and `node_modules/` out of the repo. |
 | `.gitattributes` | LF normalization so vendored skill scripts stay byte-stable. |
 
@@ -29,6 +29,7 @@ skills below are already discoverable. `AGENTS.md` tells the agent when to use t
 | [`graphify`](.agents/skills/graphify/SKILL.md) | Turns a repo or corpus into a persistent knowledge graph — god nodes, communities, query/path/explain — with HTML, GraphRAG JSON and a report. | Codebase, architecture or "how does this relate" questions; anything under `graphify-out/`. |
 | [`ui-ux-pro-max`](.agents/skills/ui-ux-pro-max/SKILL.md) | UI/UX design intelligence over local searchable data: 79 styles, 192 palettes, 74 font pairings, 119 UX rules, 22 stacks. | Designing, building, reviewing or fixing any interface. |
 | [`web-design-guidelines`](.agents/skills/web-design-guidelines/SKILL.md) | Reviews UI code against the pinned Vercel Web Interface Guidelines snapshot, reporting `file:line` findings. | UI review, accessibility or UX audit. |
+| [`nextjs-code-review`](.agents/skills/nextjs-code-review/SKILL.md) | Pre-merge review checklist for Next.js App Router code: server/client boundaries, request waterfalls, cache tags, Server Action auth, routing and metadata — findings grouped into blocking, performance and security. | Reviewing a Next.js diff before merge. |
 | [`vercel-react-best-practices`](.agents/skills/vercel-react-best-practices/SKILL.md) | Vercel Engineering's React/Next.js performance rules — 76 rule files across async, bundle, client, JS, rendering, re-render and server. | Writing, reviewing or refactoring React/Next.js code. |
 | [`vercel-composition-patterns`](.agents/skills/vercel-composition-patterns/SKILL.md) | React composition patterns that scale: compound components, explicit variants, children over render props, state/context interfaces. | Designing or refactoring component APIs. |
 | [`supabase-postgres-best-practices`](.agents/skills/supabase-postgres-best-practices/SKILL.md) | Supabase/Postgres rules for schema, indexes, queries, connections, locking, RLS and monitoring. | Any SQL, schema or RLS work. |
@@ -61,7 +62,7 @@ when referenced — so a dormant skill costs roughly 100 tokens.
 
 ## Verify after creating a repo
 
-1. Open Cline → scale icon → **Skills** tab: the six skills are listed.
+1. Open Cline → scale icon → **Skills** tab: the skills are listed.
 2. Type `/` in chat to see them as slash commands.
 3. Ask *"grill me on <a design>"*, *"draw an architecture diagram of this repo"*, or simply hand
    it a coding task — `AGENTS.md` routes the work to `ponytail`.
@@ -98,6 +99,7 @@ After updating, record the new ref in the provenance table below.
 ## Provenance and licenses
 
 Vendored files are byte-for-byte copies of upstream; this template adds no modifications.
+`nextjs-code-review` is the exception: it has no upstream and is written in this repository.
 
 | Skill | Upstream | Ref | License |
 |---|---|---|---|
@@ -111,6 +113,7 @@ Vendored files are byte-for-byte copies of upstream; this template adds no modif
 | `next-dev-loop` | [vercel/next.js](https://github.com/vercel/next.js) | `fd0e5c2` (`canary`) | MIT |
 | `code-simplifier` | [getsentry/skills](https://github.com/getsentry/skills) | `a582c51` | Apache-2.0 (based on [Anthropic's agent](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/agents/code-simplifier.md)) |
 | `skill-creator` | [anthropics/skills](https://github.com/anthropics/skills) | `e4bb5d9` | Apache-2.0 (see [LICENSE.txt](.agents/skills/skill-creator/LICENSE.txt)) |
+| `nextjs-code-review` | none — written for this template | — | follows this repository |
 
 Size and runtime: `archify` is ~17 MB (renderers, schemas, pre-rendered examples) and needs Node.js
 18+. `ui-ux-pro-max` is ~3.4 MB of searchable CSV data plus Python scripts. `skill-creator` ships
