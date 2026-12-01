@@ -5,7 +5,8 @@ repository. Read this before starting a task.
 
 ## Skills are installed — use them
 
-Fifteen skills ship in this repo at `.agents/skills/`. Cline discovers that directory automatically at
+Fifteen vendored skills ship in this repo at `.agents/skills/`, plus `nextjs-code-review`, which is
+written for this template rather than vendored. Cline discovers that directory automatically at
 session start, so their names and descriptions are visible with nothing to install. If you are an
 agent that reads a different directory (for example `.claude/skills`), look for these skills there
 or tell the user they need copying.
@@ -26,6 +27,7 @@ the task "looks small".
 | `graphify` | A question about the codebase, its architecture or file relationships — treat it as a knowledge-graph query first, especially when `graphify-out/` exists. |
 | `ui-ux-pro-max` | Designing, building, reviewing or fixing interfaces: pages, components, design systems, accessibility, layout, typography, colour, charts, stack-specific UI. |
 | `web-design-guidelines` | A UI review or accessibility/UX audit is requested — checks files against the Web Interface Guidelines. |
+| `nextjs-code-review` | A Next.js App Router diff is being reviewed before merge — Server Actions, caching, data fetching, routing, metadata. |
 | `vercel-react-best-practices` | Writing, reviewing or refactoring React/Next.js code: components, pages, data fetching, bundles, performance. |
 | `vercel-composition-patterns` | Component APIs: boolean-prop proliferation, flexible component libraries, context/state composition, React 19 `ref` handling. |
 | `supabase-postgres-best-practices` | Any SQL, schema, index, RLS, connection or query work on Supabase/Postgres. |
@@ -34,7 +36,7 @@ the task "looks small".
 
 ### Next.js + Supabase + Vercel stack
 
-The five stack skills are ordered, not interchangeable:
+The six stack skills are ordered, not interchangeable:
 
 1. **Build** — `vercel-react-best-practices` on every component, route handler and data fetch;
    `vercel-composition-patterns` when the component API needs designing or refactoring;
@@ -42,6 +44,8 @@ The five stack skills are ordered, not interchangeable:
 2. **Verify** — `next-dev-loop` against a running `next dev` (Next.js 16.3+ with Turbopack).
 3. **Optimize** — `vercel-optimize` on a linked deployment (Vercel CLI v53+) when cost or latency is
    the question.
+4. **Review** — `nextjs-code-review` on the diff before it merges: it assumes the rules above and
+   reports only what should block, slow or endanger the release.
 
 Stack prerequisites: Node.js for all of them, Vercel CLI v53+ for `vercel-optimize`, and a running
 dev server for `next-dev-loop`.
@@ -76,8 +80,9 @@ Never skip steps the user asked for to keep a diff small. "Lazy" means less code
 
 ## Repo conventions
 
-* Skills are vendored, unmodified copies. **Do not edit files under `.agents/skills/`** — put
-  project-specific guidance in this file, or add a new skill of your own.
+* Skills are vendored, unmodified copies — **do not edit files under `.agents/skills/`**; put
+  project-specific guidance in this file, or add a new skill of your own. The one exception is
+  `nextjs-code-review`, which is written here rather than vendored, so it can be edited.
 * Generated artifacts belong out of the tree: `archify` writes to `.archify/` (git-ignored).
 * Diagram/explainer output is a build artifact of the conversation, not source. Commit only what
   the user asks to keep.
