@@ -5,11 +5,11 @@ repository. Read this before starting a task.
 
 ## Skills are installed — use them
 
-Fifteen vendored skills ship in this repo at `.agents/skills/`, plus `nextjs-code-review`, which is
-written for this template rather than vendored. Cline discovers that directory automatically at
-session start, so their names and descriptions are visible with nothing to install. If you are an
-agent that reads a different directory (for example `.claude/skills`), look for these skills there
-or tell the user they need copying.
+Fifteen vendored skills ship in this repo at `.agents/skills/`, plus `nextjs-code-review` and
+`website-docs`, which are written for this template rather than vendored. Cline discovers that
+directory automatically at session start, so their names and descriptions are visible with nothing
+to install. If you are an agent that reads a different directory (for example `.claude/skills`),
+look for these skills there or tell the user they need copying.
 
 **Rule: before you start a task, check the skill catalog. If a skill's description matches the
 task, load that skill and follow it.** Do not paraphrase a skill from memory or skip it because
@@ -28,6 +28,7 @@ the task "looks small".
 | `ui-ux-pro-max` | Designing, building, reviewing or fixing interfaces: pages, components, design systems, accessibility, layout, typography, colour, charts, stack-specific UI. |
 | `web-design-guidelines` | A UI review or accessibility/UX audit is requested — checks files against the Web Interface Guidelines. |
 | `nextjs-code-review` | A Next.js App Router diff is being reviewed before merge — Server Actions, caching, data fetching, routing, metadata. |
+| `website-docs` | An issue asks to analyse, document, crawl, map or inventory a website or its pages — crawls it into `docs/<website>`, one Markdown file per page. |
 | `vercel-react-best-practices` | Writing, reviewing or refactoring React/Next.js code: components, pages, data fetching, bundles, performance. |
 | `vercel-composition-patterns` | Component APIs: boolean-prop proliferation, flexible component libraries, context/state composition, React 19 `ref` handling. |
 | `supabase-postgres-best-practices` | Any SQL, schema, index, RLS, connection or query work on Supabase/Postgres. |
@@ -81,8 +82,9 @@ Never skip steps the user asked for to keep a diff small. "Lazy" means less code
 ## Repo conventions
 
 * Skills are vendored, unmodified copies — **do not edit files under `.agents/skills/`**; put
-  project-specific guidance in this file, or add a new skill of your own. The one exception is
-  `nextjs-code-review`, which is written here rather than vendored, so it can be edited.
+  project-specific guidance in this file, or add a new skill of your own. The exceptions are
+  `nextjs-code-review` and `website-docs`, which are written here rather than vendored, so they can
+  be edited.
 * Generated artifacts belong out of the tree: `archify` writes to `.archify/` (git-ignored).
 * Diagram/explainer output is a build artifact of the conversation, not source. Commit only what
   the user asks to keep.
